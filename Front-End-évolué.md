@@ -13,7 +13,7 @@ Après ... ben travail de fourmi ... dès que j'ai besoin d'un composant j'effec
 
 Voilà, maintenant que vous connaissez le cheminiment suivi, nous allons pouvoir faire évoluer notre interface. L'objectif est celui-ci:
 
-![app-screen-shot](bxcvb)
+![app-screen-shot](https://github.com/Rutorai/syno-library/blob/master/wiki/images/target-app.png)
 
 Il va nous falloir deux fichiers JSON pour alimenté nos tableaux.
 
