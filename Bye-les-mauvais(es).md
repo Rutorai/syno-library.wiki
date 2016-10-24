@@ -1,0 +1,1 @@
+![Bien à vous](https://github.com/Rutorai/commons/blob/master/amicalement-votre.jpg)
