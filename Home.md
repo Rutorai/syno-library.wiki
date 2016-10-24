@@ -1,4 +1,3 @@
-# Welcome to the syno library wiki!
 # Présentation
 
 Ce petit projet est destiné à développer ma première application pour mon NAS Synology.
