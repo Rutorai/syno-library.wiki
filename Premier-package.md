@@ -1,4 +1,4 @@
-# Hello World App
+# Premier package
 
 Ok donc on est pêt pour développer notre première application qui risque d'être si époustouflante que nous n'allons pas nous arrêter en si bon chemin !!! :-)
 
