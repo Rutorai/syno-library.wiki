@@ -11,7 +11,9 @@ Donc la première chose à faire est de trouver ces informations. J'ai donc en u
 
 Après ... ben travail de fourmi ... dès que j'ai besoin d'un composant j'effecture une recherche dans tous ces fichiers. Pour me facilité la vie sur le long terme, j'essaie (pour le moment c'est pas glorieux) de rajouter les annotations qui vont bien pour utiliser JsDuck.
 
-Voilà, maintenant que vous connaissez le cheminiment suivi, nous allons pouvoir faire évoluer notre interface.
+Voilà, maintenant que vous connaissez le cheminiment suivi, nous allons pouvoir faire évoluer notre interface. L'objectif est celui-ci:
+
+![app-screen-shot](bxcvb)
 
 Il va nous falloir deux fichiers JSON pour alimenté nos tableaux.
 
