@@ -1,6 +1,8 @@
 # Front-End évolué
 
 Dans cette troisième version de notre package, nous allons faire évoluer la partie interface graphique pour y ajouter différents composants graphiques.
+Les choses secorse un peu: parce que s'il y a une erreur quelque part ben ça ne nous dit pas où, notre magnifique fenêtre ne s'ouvre tout simplement pas ... Quelle déception ;-(
+La seule solution pour le moment que j'ai trouvé, ben j'en ai pas je galère à chaque fois (j'utilise cependant jslink pour au moins éviter les erreurs syntaxiques, et elles sont nombreuses)
 
 ExtJs est un framework javascript développé par Sencha. Bien qu'il soit possible d'utiliser les composants graphiques développés par cette société, j'ai pu en utiliser un certains nombres, je ne peux garantir qu'ils soient tous exploitables. Il est donc préférables d'utiliser les composants spécifiques à Synology, cela est d'autant plus vrai en ce qui concerne la charte graphique.
 
