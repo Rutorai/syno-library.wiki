@@ -6,5 +6,5 @@
 1. [Environnement](https://github.com/Rutorai/syno-library/wiki/Cr%C3%A9er-son-environnement#cr%C3%A9er-son-environnement)
 1. [Premier package](https://github.com/Rutorai/syno-library/wiki/Hello-World-App)
 1. [Premier front](https://github.com/Rutorai/syno-library/wiki/first-front-end)
-1. [Front-end évolué](https://github.com/Rutorai/syno-library/wiki/advanced-front-end)
+1. [Front-end évolué](https://github.com/Rutorai/syno-library/wiki/Front-End-évolué)
 1. [Bye les mauvais(es)](https://github.com/Rutorai/syno-library/wiki/Bye-les-mauvais%28es%29)
