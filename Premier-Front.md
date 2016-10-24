@@ -1,4 +1,4 @@
-# Hello World Front App
+# Premier Front-End
 
 Dans cette seconde version de notre packagenous allons créer un petit front tout simple.
 
