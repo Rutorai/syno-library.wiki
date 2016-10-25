@@ -44,7 +44,7 @@ Nous devons également définir les tables à créer. Pour faire simple il s'agi
     
     CREATE TABLE IF NOT EXISTS t_magazine (
         "identifier"    BIGINT			PRIMARY KEY,
-        "title"	    CHARACTER VARYING(255)	NOT NULL,
+        "title"	    CHARACTER VARYING(128)	NOT NULL,
         "description"   CHARACTER VARYING(512)
     );
     __EOF__
