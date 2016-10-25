@@ -28,6 +28,8 @@ Premièrement nous avons besoin d'une base de données, il nous faut donc la cr�
     password: change_me
     db name: sl_db
 
+Ces informations seront utiles lors de la phase de pré-installation. Nous allons donc nous en servir dans le fichier "preinst".
+
 Nous devons également définir les tables à créer. Pour faire simple il s'agit de deux tables identiques avec trois colonnes: l'identifiant, un titre et une description
 
     $mkdir /opt/toolkit/source/syno-library/package/sql/
@@ -47,7 +49,6 @@ Nous devons également définir les tables à créer. Pour faire simple il s'agi
     );
     __EOF__
     
-    
 Nous allons aussi insérer un certains nombre de données. Pour faire simple nous créons un script qui génèrera plusieurs lignes à insérer:
 
     $cd /opt/toolkit/source/syno-library/package/sql/
@@ -55,15 +56,15 @@ Nous allons aussi insérer un certains nombre de données. Pour faire simple nou
     #!/bin/bash
     
     # Ajout de 50 recettes
-    for i in {1..50};
+    for i in {1..50}
     do
-        echo "insert into t_recipe values ($$i, \"Recette n$$i\", \"Description de cette merveilleuse recette n$$i\");" >> insert.sql
+        echo "insert into t_recipe values (\$i, \"Recette n\$i\", \"Description de cette merveilleuse recette n\$i\");" >> insert.sql
     done
     
     # Ajout de 15 magazines
-    for i in {1..15};
+    for i in {1..15}
     do
-        echo "insert into t_magazine values ($$i, \"Magasine n$$i\", \"Description de ce merveilleux magasine n$$i\");" >> insert.sql
+        echo "insert into t_magazine values (\$i, \"Magasine n\$i\", \"Description de ce merveilleux magasine n\$i\");" >> insert.sql
     done
     __EOF__
     
@@ -71,3 +72,71 @@ Ce fichier doit être exécutable et sera lancé lors de la génération du pack
 
     $chmod +x ./generate-data.sh
     
+Maintenant que nous avons toutes ces données, nous pouvons mettre à jour le script shell "preinst". Ce script créera le user pour la DB et la DB elle même. Les deux tables seront créées et quelques données de tests seront ajoutées.
+
+    $cd /opt/toolkit/source/syno-library/scripts/
+    $cat << __EOF__ > preinst
+    #!/bin/sh
+    
+    psql -U postgres -tAc "select 1 from pg_user where usename='sl_owner';" | grep -q 1
+    
+    if [ \$? -eq 1 ];
+    then
+        psql -U postgres -c "create user sl_owner login encrypted password 'change_me';"
+        psql -U postgres -c "create database sl_db owner sl_owner encoding 'SQL_ASCII';"
+    fi
+    
+    psql -U sl_owner -f \${SYNOPKG_PKGINST_TEMP_DIR}/sql/create.sql sl_db
+    psql -U sl_owner -f \${SYNOPKG_PKGINST_TEMP_DIR}/sql/insert.sql sl_db
+    
+    COUNT=\$(find / -name webapps -print | wc -l)
+    
+    if [ \$COUNT -eq 1 ];
+    then
+        WEBAPPS_FOLDER=\$(find / -name webapps -print)
+        cp \${SYNOPKG_PKGINST_TEMP_DIR}/war/sl.war \$WEBAPPS_FOLDER
+    else
+        echo "Error \$COUNT occurences of webapps" > \$SYNOPKG_TEMP_LOGFILE
+    fi
+    
+    exit 0
+    __EOF__
+
+A contrario, lorsque l'application sera désinstallée. Il faudra bien évidemment faire le ménage et supprimer cette base de données ainsi que l'utilisateur. Pour cela, nous devons mettre à jour le script shell "postuninst".
+
+    $cd /opt/toolkit/source/syno-library/scripts/
+    $cat << __EOF__ > postuninst 
+    #!/bin/sh
+    
+    # Stopping syno-library service
+    # /var/packages/syno-library/scripts/start-stop-status stop
+    
+    COUNT=\$(find / -name webapps -print | wc -l)
+    
+    if [ \$COUNT -eq 1 ];
+    then
+        # Stopping tomcat to remove syno-library package
+        /var/packages/Tomcat7/scripts/start-stop-status stop
+        
+        # Retrieve tomcat webapps folder
+        WEBAPPS_FOLDER=\$(find / -name webapps -print)
+        
+        # Remove syno-library package
+        rm -rf \${WEBAPPS_FOLDER}/syno-library*
+    else
+        echo "Error \$COUNT occurences of webapps" > \$SYNOPKG_TEMP_LOGFILE
+    fi
+    
+    psql -U postgres -tAc "select 1 from pg_user where usename='sl_owner';" | grep -q 1
+    
+    if [ \$? -eq 0 ];
+    then
+        psql -U postgres -c "drop database sl_db;"
+        psql -U postgres -c "drop user sl_owner;"
+    fi
+    
+    # Restarting tomcat
+    /var/packages/Tomcat7/scripts/start-stop-status start
+    
+    exit 0
+    __EOF__
