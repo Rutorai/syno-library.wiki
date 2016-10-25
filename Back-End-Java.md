@@ -119,10 +119,16 @@ A contrario, lorsque l'application sera désinstallée. Il faudra bien évidemme
         /var/packages/Tomcat7/scripts/start-stop-status stop
         
         # Retrieve tomcat webapps folder
-        WEBAPPS_FOLDER=\$(find / -name webapps -print)
+        WEBAPPS_FOLDER=\$(find / -name webapps -exec ls -1 {}/ \\; | grep syno-library)
         
         # Remove syno-library package
-        rm -rf \${WEBAPPS_FOLDER}/syno-library*
+        if [ -e \$WEBAPPS_FOLDER/syno-library* ];
+        then
+            rm -rf \$WEBAPPS_FOLDER/syno-library*
+        fi
+    
+        # Restarting tomcat
+        /var/packages/Tomcat7/scripts/start-stop-status start
     else
         echo "Error \$COUNT occurences of webapps" > \$SYNOPKG_TEMP_LOGFILE
     fi
@@ -134,9 +140,6 @@ A contrario, lorsque l'application sera désinstallée. Il faudra bien évidemme
         psql -U postgres -c "drop database sl_db;"
         psql -U postgres -c "drop user sl_owner;"
     fi
-    
-    # Restarting tomcat
-    /var/packages/Tomcat7/scripts/start-stop-status start
     
     exit 0
     __EOF__
