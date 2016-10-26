@@ -151,7 +151,7 @@ Le code source pour la partie backend doit être compilée avant de pouvoir gén
     $mvn clean install
     $cp target/sl.war ../package/war/
 
-Précedemment nous utilisions de simples fichiers JSON. Désormais nous allons utiliser les "webservices" exposés par le backend Java. Nous devons donc adapter les "Store" ExtJs qui alimentent les tableaux de notre Front-End. Dans notre cas il y a une légère subtilité, le backend est exposé sur un port différent du Front-End. En temps normale nous utiliserions un proxy JSONP, mais ça n'existait pas encore dans l'ancestrale version utiliséepar Synology. Nous devons donc utiliser le proxy "Ext.data.ScriptTagProxy".
+Précedemment nous utilisions de simples fichiers JSON. Désormais nous allons utiliser les "webservices" exposés par le backend Java. Nous devons donc adapter les "Store" ExtJs qui alimentent les tableaux de notre Front-End. Dans notre cas il y a une légère subtilité, le backend est exposé sur un port différent du Front-End. En temps normale nous utiliserions un proxy JSONP, mais ça n'existait pas encore dans l'ancestrale version utiliséepar Synology. Nous devons donc utiliser le proxy "Ext.data.ScriptTagProxy". L'URL est encodé en dur, c'est pas propre, honte à moi, mais ça me donnera l'occasion d'expliquer comment faire un wizard d'aide à l'installation et d'obtenir des données de l'utilisateur .... et ça dès que j'aurai le temps et surtout compris :-/
 
 Voilà, tout y est normalement. Il ne reste plus qu'à générer notre package Synology.
 
