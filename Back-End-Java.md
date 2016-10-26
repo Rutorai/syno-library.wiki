@@ -143,3 +143,19 @@ A contrario, lorsque l'application sera désinstallée. Il faudra bien évidemme
     
     exit 0
     __EOF__
+
+Le code source pour la partie backend doit être compilée avant de pouvoir générer le package Synology. Pour cela j'utilise Maven. donc il suffit d'exécuter la commande ci-dessous et de copier le "war" dans le répertoire package/war.
+
+    $mkdir -p /opt/toolkit/source/syno-library/package/war/
+    $cd /opt/toolkit/source/syno-library/backend/
+    $mvn clean install
+    $cp target/sl.war ../package/war/
+
+Précedemment nous utilisions de simples fichiers JSON. Désormais nous allons utiliser les "webservices" exposés par le backend Java. Nous devons donc adapter les "Store" ExtJs qui alimentent les tableaux de notre Front-End. Dans notre cas il y a une légère subtilité, le backend est exposé sur un port différent du Front-End. En temps normale nous utiliserions un proxy JSONP, mais ça n'existait pas encore dans l'ancestrale version utiliséepar Synology. Nous devons donc utiliser le proxy "Ext.data.ScriptTagProxy".
+
+Voilà, tout y est normalement. Il ne reste plus qu'à générer notre package Synology.
+
+    $cd /opt/toolkit
+    $./pkgscripts/PkgCreate.py -x0 --no-sign -c syno-library
+
+
