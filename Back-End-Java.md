@@ -105,7 +105,7 @@ Maintenant que nous avons toutes ces données, nous pouvons mettre à jour le sc
 A contrario, lorsque l'application sera désinstallée. Il faudra bien évidemment faire le ménage et supprimer cette base de données ainsi que l'utilisateur. Pour cela, nous devons mettre à jour le script shell "postuninst".
 
     $cd /opt/toolkit/source/syno-library/scripts/
-    $cat << __EOF__ > postuninst 
+    $cat << __EOF__ > preuninst 
     #!/bin/sh
     
     # Stopping syno-library service
