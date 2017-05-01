@@ -1,6 +1,6 @@
 # Premier package
 
-Ok donc on est pêt pour développer notre première application qui risque d'être si époustouflante que nous n'allons pas nous arrêter en si bon chemin !!! :-)
+Ok donc on est prêt pour développer notre première application qui risque d'être si époustouflante que nous n'allons pas nous arrêter en si bon chemin !!! :-)
 
 D'abord, créons le répertoire qui contiendra les sources de toutes nos applications
 
