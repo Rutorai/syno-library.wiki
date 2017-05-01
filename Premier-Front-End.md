@@ -1,6 +1,6 @@
 # Premier Front-End
 
-Dans cette seconde version de notre packagenous allons créer un petit front tout simple.
+Dans cette seconde version de notre package nous allons créer un petit front tout simple.
 
 Nous devons dans un premier temps mettre à jour le numéro de version dans le fichiers INFO.sh et SynoBuildConf/install
 
