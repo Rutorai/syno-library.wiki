@@ -2,7 +2,7 @@
 
 Si vous voulez juste créer un petit package déployable, alors vous pouvez utiliser le script "create.sh" que j'ai écrit.
 
-Vous vous connectez en tant que root et vous exécutez le script. Queva-t-il se passer ?
+Vous vous connectez en tant que root et vous exécutez le script. Que va-t-il se passer ?
 
 L'environement de travail sera créer dans /opt/toolkit. Les différentes librairies y seront téléchargées.
 Le projet "syno-library" sera créé et les fichiers de base seront générés.
