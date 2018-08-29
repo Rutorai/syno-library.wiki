@@ -7,6 +7,6 @@ Vous vous connectez en tant que root et vous exécutez le script. Que va-t-il se
 L'environement de travail sera créer dans /opt/toolkit. Les différentes librairies y seront téléchargées.
 Le projet "syno-library" sera créé et les fichiers de base seront générés.
 
-Enfin un package syno-library en version 0.0.0001 sera généré. Ce package pourra alors être déployé sur votre NAS synology DSM 5.2.
+Enfin un package syno-library en version 0.0.0001 sera généré. Ce package pourra alors être déployé sur votre NAS synology DSM 6.1.
 
 Vous avez bien évidemment la possibilité de changer ces quelques informations, nom du package, numéro de version, etc., en changeant les propriétés en début du fichier "create.sh"
