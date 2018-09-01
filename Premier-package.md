@@ -138,10 +138,16 @@ Quelques informations supplémentaires sont nécessaires mais elles peuvent êtr
     source /pkgscripts/include/pkg_util.sh
     
     UISTRING_PATH="/source/syno-library/package/ui/texts"
+    # Avec la version 6.1, la description et le nom sont obligatoire. Cependant, ces informations ne sont plus 
+    # générées à partir des clés ci-dessous. Il faut donc les écrire manuellement (le temps de trouver pourquoi
+    # et comment remédier à ce problème).
     description_sec="app"
     description_key="description"
     displayname_sec="app"
     displayname_key="title"
+    # A mettre manuellement pour le moment
+    displayname=syno-library
+    description=syno-library
 
     package="${PACKAGE_NAME}"
     version="${PACKAGE_VERSION}"
