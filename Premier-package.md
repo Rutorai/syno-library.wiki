@@ -152,7 +152,7 @@ Quelques informations supplémentaires sont nécessaires mais elles peuvent êtr
     package="${PACKAGE_NAME}"
     version="${PACKAGE_VERSION}"
     maintainer="${PACKAGE_MAINTAINER}"
-    arch="${NAS_ARCH}"
+    arch="$(pkg_get_platform)"
     
     [ "\$(caller)" != "0 NULL" ] && return 0
     pkg_dump_info
