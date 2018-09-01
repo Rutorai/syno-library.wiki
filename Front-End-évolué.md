@@ -1,13 +1,13 @@
 # Front-End évolué
 
 Dans cette troisième version de notre package, nous allons faire évoluer la partie interface graphique pour y ajouter différents composants graphiques.
-Les choses secorse un peu: parce que s'il y a une erreur quelque part ben ça ne nous dit pas où, notre magnifique fenêtre ne s'ouvre tout simplement pas ... Quelle déception ;-(
+Les choses se corse un peu : parce que s'il y a une erreur quelque part ben ça ne nous dit pas où, notre magnifique fenêtre ne s'ouvre tout simplement pas ... Quelle déception ;-(
 La seule solution pour le moment que j'ai trouvé, ben j'en ai pas je galère à chaque fois (j'utilise cependant jslink pour au moins éviter les erreurs syntaxiques, et elles sont nombreuses)
 
-ExtJs est un framework javascript développé par Sencha. Bien qu'il soit possible d'utiliser les composants graphiques développés par cette société, j'ai pu en utiliser un certains nombres, je ne peux garantir qu'ils soient tous exploitables. Il est donc préférables d'utiliser les composants spécifiques à Synology, cela est d'autant plus vrai en ce qui concerne la charte graphique.
+ExtJs est un framework javascript développé par Sencha. Bien qu'il soit possible d'utiliser les composants graphiques développés par cette société, j'ai pu en utiliser un certains nombres, je ne peux garantir qu'ils soient tous exploitables. Il est donc préférable d'utiliser les composants spécifiques à Synology, cela est d'autant plus vrai en ce qui concerne la charte graphique.
 
-Là le premier problème se pose: il n'y a pas, ou je ne sait pas où, d'API !!!
-Donc la première chose à faire est de trouver ces informations. J'ai donc en un premier temps récupéré tous les fichiers ".js" de mon NAS. Etant donné qu'ils sont minifié, la lecture, pour le pauvre petit être humain que je suis, n'en est pas aisée. J'ai donc ensuite utilisé js-beautify pour les mettre en forme. La lecture qui s'en suivit fut d'un plaisir innavouable:-).
+Là, le premier problème se pose: il n'y a pas, ou je ne sais pas où, d'API !!!
+Donc la première chose à faire est de trouver ces informations. J'ai donc dans un premier temps récupéré tous les fichiers ".js" de mon NAS. Etant donné qu'ils sont minifiés, la lecture, pour le pauvre petit être humain que je suis, n'en est pas aisée. J'ai donc ensuite utilisé js-beautify pour les mettre en forme. La lecture qui s'en suivit fut d'un plaisir innavouable:-).
 
 Après ... ben travail de fourmi ... dès que j'ai besoin d'un composant j'effecture une recherche dans tous ces fichiers. Pour me facilité la vie sur le long terme, j'essaie (pour le moment c'est pas glorieux) de rajouter les annotations qui vont bien pour utiliser JsDuck.
 
@@ -15,7 +15,7 @@ Voilà, maintenant que vous connaissez le cheminiment suivi, nous allons pouvoir
 
 ![app-screen-shot](https://github.com/Rutorai/syno-library/blob/master/wiki/images/target-app.png)
 
-Il va nous falloir deux fichiers JSON pour alimenté nos tableaux.
+Il va nous falloir deux fichiers JSON pour alimenter nos tableaux.
 
     $mkdir /opt/toolkit/source/syno-library/package/ui/data/
     $cd /opt/toolkit/source/syno-library/package/ui/data/
