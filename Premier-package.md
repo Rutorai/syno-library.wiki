@@ -224,8 +224,8 @@ En effet, il reste le fichier "install" qui assemble tous les fichiers précéde
 
 Parfait, je n'ai perdu personne ?! Bon il ne nous reste plus qu'une chose à faire ... Générer notre package et pour cela une seule et dernière commande suffit:
 
-    ./pkgscripts/PkgCreate.py -x0 --no-sign -c syno-library
+    ./pkgscripts-ng/PkgCreate.py -x0 -S -c syno-library
 
-Nous avons la possibilité de signer les packages que nous créons. Dans un premier temps j'ai choisi de ne pas le faire c'est pour ça que j'utilise l'option ***--no-sign***, mais si vous le souhaitez libre à vous de les signer. Il suffit de générer une clé à copier dans le répertoire /opt/toolkit/build_env/ds.bromolow-5.2/root/.gnupg/ (ceci est expliqué dans la documentation synology dont le lien est rappelé plus haut).
+Nous avons la possibilité de signer les packages que nous créons. Dans un premier temps j'ai choisi de ne pas le faire c'est pour ça que j'utilise l'option ***-S***, mais si vous le souhaitez libre à vous de les signer.
 
-Comme dit précédemment, toutes ces étapes on été rassemlées dans un seul et même scipt shell. Vous pouvez y jetez un coup d'oeil, le modifier et l'utiliser comme bon vous semble mais je me dégage de toute responsabilité bien sûr.
+Comme dit précédemment, toutes ces étapes on été rassemblées dans un seul et même scipt shell. Vous pouvez y jetez un coup d'oeil, le modifier et l'utiliser comme bon vous semble mais je me dégage de toute responsabilité bien sûr.
