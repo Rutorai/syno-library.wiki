@@ -88,7 +88,7 @@ Le second fichier est nommé "depends", il définit la liste des dépendences do
     # each line here is a project for reference only but no need to be built
     
     [default]
-    all="6.1"   # toolkit environment version of specific platform. (all platform use 5.2 toolkit environment)
+    all="6.1"   # toolkit environment version of specific platform. (all platform use 6.1 toolkit environment)
 
 Et pour finir, nous avons le fichier nommé "install", ce fichier est un script shell qui assemble tous les éléments (fichiers) dans le package.
 
@@ -138,14 +138,7 @@ Quelques informations supplémentaires sont nécessaires mais elles peuvent êtr
     source /pkgscripts/include/pkg_util.sh
     
     UISTRING_PATH="/source/syno-library/package/ui/texts"
-    # Avec la version 6.1, la description et le nom sont obligatoire. Cependant, ces informations ne sont plus 
-    # générées à partir des clés ci-dessous. Il faut donc les écrire manuellement (le temps de trouver pourquoi
-    # et comment remédier à ce problème).
-    description_sec="app"
-    description_key="description"
-    displayname_sec="app"
-    displayname_key="title"
-    # A mettre manuellement pour le moment
+    # Avec la version 6.1, la description et le nom sont obligatoires et ne peuvent plus être construit à partir des fichiers de traduction.
     displayname=syno-library
     description=syno-library
 
