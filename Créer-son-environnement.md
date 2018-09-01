@@ -40,15 +40,15 @@ Et pour créer notre environnement, en local
         
         $./pkgscripts-ng/EnvDeploy -v 6.1 -p bromolow
         Download... https://sourceforge.net/projects/dsgpl/files/toolkit/DSM6.1/base_env-6.1.txz
-Download destination: /opt/toolkit/toolkit_tarballs/base_env-6.1.txz
-Download... https://sourceforge.net/projects/dsgpl/files/toolkit/DSM6.1/ds.bromolow-6.1.env.txz
-Download destination: /opt/toolkit/toolkit_tarballs/ds.bromolow-6.1.env.txz
-Download... https://sourceforge.net/projects/dsgpl/files/toolkit/DSM6.1/ds.bromolow-6.1.dev.txz
-Download destination: /opt/toolkit/toolkit_tarballs/ds.bromolow-6.1.dev.txz
-tar -xhf /opt/toolkit/toolkit_tarballs/base_env-6.1.txz -C /opt/toolkit/build_env/ds.bromolow-6.1
-tar -xhf /opt/toolkit/toolkit_tarballs/ds.bromolow-6.1.env.txz -C /opt/toolkit/build_env/ds.bromolow-6.1
-tar -xhf /opt/toolkit/toolkit_tarballs/ds.bromolow-6.1.dev.txz -C /opt/toolkit/build_env/ds.bromolow-6.1
-All task finished.
+        Download destination: /opt/toolkit/toolkit_tarballs/base_env-6.1.txz
+        Download... https://sourceforge.net/projects/dsgpl/files/toolkit/DSM6.1/ds.bromolow-6.1.env.txz
+        Download destination: /opt/toolkit/toolkit_tarballs/ds.bromolow-6.1.env.txz
+        Download... https://sourceforge.net/projects/dsgpl/files/toolkit/DSM6.1/ds.bromolow-6.1.dev.txz
+        Download destination: /opt/toolkit/toolkit_tarballs/ds.bromolow-6.1.dev.txz
+        tar -xhf /opt/toolkit/toolkit_tarballs/base_env-6.1.txz -C /opt/toolkit/build_env/ds.bromolow-6.1
+        tar -xhf /opt/toolkit/toolkit_tarballs/ds.bromolow-6.1.env.txz -C /opt/toolkit/build_env/ds.bromolow-6.1
+        tar -xhf /opt/toolkit/toolkit_tarballs/ds.bromolow-6.1.dev.txz -C /opt/toolkit/build_env/ds.bromolow-6.1
+        All task finished.
 
 Faut être un peu patient, ça prend du temps ...
 
