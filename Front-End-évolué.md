@@ -95,4 +95,4 @@ Nous avons également besoin d'ajouter quelques traductions:
     
 Pour bien faire, il faudrait enlever la clé ***"hw"*** précédemment utilisé pour le libellé "Hello World" mais cela n'est pas dérrangeant en soi. 
     
-Précédemment j'avais expliqué que pour avoir le libellé traduit il fallait utiliser la fonctuoin "_TT", or vous l'aurez peut être remaqué, mais dans le fichier syno-library.js parfois j'utilise la fonction "_T" qui a une signature différente. En effet pour utiliser les fichiers de traductions présent dans DSM cette méthode est a privilégier.
+Précédemment j'avais expliqué que pour avoir le libellé traduit il fallait utiliser la fonction "_TT", or vous l'aurez peut être remaqué, mais dans le fichier syno-library.js parfois j'utilise la fonction "_T" qui a une signature différente. En effet pour utiliser les fichiers de traductions présent dans DSM cette méthode est à privilégier.
