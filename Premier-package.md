@@ -65,7 +65,7 @@ Notre semblant d'application "Hello World" ne requière aucun shell script pour 
     $echo -e '#!/bin/sh\nexit 0' > ./scripts/preupgrade
     $echo -e '#!/bin/sh\nexit 0' > ./scripts/start-stop-status
 
-Pour fonctionner, ces scripts doivent bien sûr être exécutables. DSM v5 ne se plaint pas, mais rien ne se passe et ça peut prendre du temps avant de comprendre d'où vient le problème, croyez en mon expérience :-(.
+Pour fonctionner, ces scripts doivent bien sûr être exécutables. DSM ne se plaint pas, mais rien ne se passe et ça peut prendre du temps avant de comprendre d'où vient le problème, croyez en mon expérience :-(.
 
     $chmod +x ./scripts/*
 
@@ -88,7 +88,7 @@ Le second fichier est nommé "depends", il définit la liste des dépendences do
     # each line here is a project for reference only but no need to be built
     
     [default]
-    all="5.2"   # toolkit environment version of specific platform. (all platform use 5.2 toolkit environment)
+    all="6.1"   # toolkit environment version of specific platform. (all platform use 5.2 toolkit environment)
 
 Et pour finir, nous avons le fichier nommé "install", ce fichier est un script shell qui assemble tous les éléments (fichiers) dans le package.
 
@@ -108,8 +108,8 @@ Pour créer ce fichier nous devons définir les propriétés suivantes (bien sû
     Un titre --> syno-library
     Qui le maintient --> Synology community
 
-A terme, l'idée est de pouvoir utiliser des fichiers de traduction pour les différentes langues. Le titre et la description choisie s'y rouveront. Nous devons donc déterminer où ces fichiers se trouveront. Généralement ce fichiers se trouvent dans le répertoire suivante: ***./source/syno-library/package/ui/texts***.
-Le fichier de traduction sont globalement des fichiers de propriétés standards ***KEY=VALUE***, mais il existe également un regroupement en ***section***, ce qui permet d'utiliser la même clé plusieurs fois dans différentes sections. Nous placerons notre titre et notre description dans la section principale que nous nommerons ***app***
+A terme, l'idée est de pouvoir utiliser des fichiers de traduction pour les différentes langues. Le titre et la description choisie s'y trouveront. Nous devons donc déterminer où ces fichiers se trouveront. Généralement ils sont dans le répertoire suivant : ***./source/syno-library/package/ui/texts***.
+Les fichiers de traduction sont globalement des fichiers de propriétés standards ***KEY=VALUE***, mais il existe également un regroupement en ***section***, ce qui permet d'utiliser la même clé plusieurs fois dans différentes sections. Nous placerons notre titre et notre description dans la section principale que nous nommerons ***app***
 
 Pour l'anglais:
 
