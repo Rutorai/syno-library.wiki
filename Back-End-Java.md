@@ -3,16 +3,16 @@
 Dans cette dernière partie, je parlerai de la connexion de notre Application à un back-end un peu plus dynamique qu'un fichier JSON.
 Nous pourrons alors vérifier que la pagination fonctionne correctement, que le filtre fonctionne également, etc.
 
-Pour commencer établissons ce que nous voulons:
+Pour commencer, établissons ce que nous voulons:
 
-1. Un gestionnaire de base de données. Personnellement je préfère PostgreSQL. Comme cette base de données est installée par défaut sur un Synology (en tout cas de ce que j'ai pu en vérifier), nous allons l'utiliser.
-1. Un user/password et une base de donnée.
-1. Java bien sûr
-1. Tomcat7, en effet le back-end sera simplement déployé sur tomcat
-1. Et pour finir le plus important, ben notre back-end. Il sera en Java avec Hibernate, Spring, Maven, etc. Je ne le détail pas, il s'agit d'un rapide back-end. Si vous préférez vous pouvez développer votre propre back-end dans un autre langage.
+1. un gestionnaire de base de données. Personnellement je préfère PostgreSQL. Comme cette base de données est installée par défaut sur un Synology (en tout cas de ce que j'ai pu en vérifier), nous allons l'utiliser ;
+1. une base de donnée, _peut-être un user/password reste à vérifier_ ;
+1. _java si j'ai pas le choix (j'aimerai faire une API comme on en trouve pour les packages officiel) ;_
+1. tomcat7 si on utilise java, ou une autre solution en fonction du point précédent ;
+1. Et pour finir le plus important, ben notre back-end. Il sera peut-être en Java avec Hibernate, Spring, Maven, etc. Je ne le détaille pas, il s'agit d'un rapide back-end. Si vous préférez vous pouvez développer votre propre back-end dans un autre langage.
 
 Normalement PostgreSQL est installé et démarré par défaut. Mais si tel n'était pas le cas ? Ben ça serait la fin du monde !!!
-Donc pour éviter cela, nous allons vérifier que les différents packages et services requis sont bien pinstallés et démarrés.
+Donc pour éviter cela, nous allons vérifier que les différents packages et services requis sont bien pré-installés et démarrés.
 
 Pour cela nous devons modifier le fichier INFO.sh pour ajouter les lignes suivantes:
 
@@ -20,7 +20,7 @@ Pour cela nous devons modifier le fichier INFO.sh pour ajouter les lignes suivan
     install_dep_packages="Tomcat7"
     start_dep_services="apache-web pgsql"
     
-Le service "apache-web" a été ajouté pour être plus propre, mais s'il nétait pas démarré ben nous n'aurions jamais pu démarrer le Front-End dans l'étape précédante.
+Le service "apache-web" a été ajouté pour être plus propre, mais s'il n'était pas démarré ben nous n'aurions jamais pu démarrer le Front-End dans l'étape précédante.
 
 Premièrement nous avons besoin d'une base de données, il nous faut donc la créer. Nous utiliserons donc les informations suivantes:
 
