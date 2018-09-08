@@ -13,6 +13,7 @@ Pour l'instant, ce répertoire est vide, nous allons y créer le répertoire pou
 Une fois terminé, nous devrions avoir les répertoires suivants: 
 
     + syno-library
+        + conf
         + package
             + ui
                 + images
