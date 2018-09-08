@@ -22,15 +22,39 @@ Pour cela nous devons modifier le fichier INFO.sh pour ajouter les lignes suivan
     
 Le service "apache-web" a été ajouté pour être plus propre, mais s'il n'était pas démarré ben nous n'aurions jamais pu démarrer le Front-End dans l'étape précédante.
 
-Premièrement nous avons besoin d'une base de données, il nous faut donc la créer. Nous utiliserons donc les informations suivantes:
+Premièrement nous aurons besoin d'une base de données, il nous faut donc la créer. Pour s'y connecter nous aurons aussi besoin d'un utilisateur. Initialement j'avais utiliser des connections à la base de données de type TCP/IP. Malheureusement, à chaque update de DSM, le fichier est écrasé et c'est lassant de devoir refaire les modifications manuellement. Tout d'abord pour créer un nouvel utilisateur, et le groupe correspondant, on doit créer le fichier "privilege" dans le répertoire "conf" comme ci-dessous :
 
-    login: sl_owner
-    password: change_me
-    db name: sl_db
+    $cd /opt/toolkit/source/syno-library
+    $cat << __EOF__ > ./conf/privilege
+    {
+	"username": "synolibrary",
+	"groupname": "synolibrary"
+    }
+    __EOF__
 
-Ces informations seront utiles lors de la phase de pré-installation. Nous allons donc nous en servir dans le fichier "preinst".
+Ensuite nous pouvons créer la base de données. Pour cela on doit créer le fichier "resource", dans le même répertoire que précédemment, comme ci-dessous :
 
-Nous devons également définir les tables à créer. Pour faire simple il s'agit de deux tables identiques avec trois colonnes: l'identifiant, un titre et une description
+    $cd /opt/toolkit/source/syno-library
+    $cat << __EOF__ > ./conf/resource
+    {
+	"pgsql-db": {
+		"create-user": true,
+		"create-database": [{
+			"db-name": "synolibrary",
+			"db-owner": "synolibrary",
+			"db-encoding": "SQL_ASCII",
+			"db-collision": "skip",
+			"db-enable-lang-c": true
+		}],
+		"drop-db-uninst": true,
+		"drop-user-uninst": true
+	}
+    }
+    __EOF__
+
+Il s'agit là de prérequis pour pouvoir ensuite créer les tables, etc. utilisées par l'application.
+
+Nous devons également définir les tables à créer. Pour faire simple il s'agit de deux tables identiques avec trois colonnes: l'identifiant, un titre et une description.
 
     $mkdir /opt/toolkit/source/syno-library/package/sql/
     $cd /opt/toolkit/source/syno-library/package/sql/
