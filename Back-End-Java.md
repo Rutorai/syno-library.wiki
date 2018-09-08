@@ -73,7 +73,7 @@ Nous devons également définir les tables à créer. Pour faire simple il s'agi
     );
     __EOF__
     
-Nous allons aussi insérer un certains nombre de données. Pour faire simple nous créons un script qui génèrera plusieurs lignes à insérer:
+Nous allons aussi insérer un certain nombre de données. Pour faire simple nous créons un script qui génèrera plusieurs lignes à insérer:
 
     $cd /opt/toolkit/source/syno-library/package/sql/
     $cat << __EOF__ > ./generate-data.sh
