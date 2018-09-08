@@ -90,6 +90,7 @@ Le second fichier est nommé "depends", il définit la liste des dépendences do
     
     [default]
     all="6.1"   # toolkit environment version of specific platform. (all platform use 6.1 toolkit environment)
+    __EOF__
 
 Et pour finir, nous avons le fichier nommé "install", ce fichier est un script shell qui assemble tous les éléments (fichiers) dans le package.
 
