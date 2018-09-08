@@ -27,8 +27,8 @@ Premièrement nous aurons besoin d'une base de données, il nous faut donc la cr
     $cd /opt/toolkit/source/syno-library
     $cat << __EOF__ > ./conf/privilege
     {
-	"username": "synolibrary",
-	"groupname": "synolibrary"
+        "username": "synolibrary",
+        "groupname": "synolibrary"
     }
     __EOF__
 
@@ -37,18 +37,18 @@ Ensuite nous pouvons créer la base de données. Pour cela on doit créer le fic
     $cd /opt/toolkit/source/syno-library
     $cat << __EOF__ > ./conf/resource
     {
-	"pgsql-db": {
-		"create-user": true,
-		"create-database": [{
-			"db-name": "synolibrary",
-			"db-owner": "synolibrary",
-			"db-encoding": "SQL_ASCII",
-			"db-collision": "skip",
-			"db-enable-lang-c": true
-		}],
-		"drop-db-uninst": true,
-		"drop-user-uninst": true
-	}
+        "pgsql-db": {
+            "create-user": true,
+            "create-database": [{
+                "db-name": "synolibrary",
+                "db-owner": "synolibrary",
+                "db-encoding": "SQL_ASCII",
+                "db-collision": "skip",
+                "db-enable-lang-c": true
+            }],
+            "drop-db-uninst": true,
+            "drop-user-uninst": true
+        }
     }
     __EOF__
 
