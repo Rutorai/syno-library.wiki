@@ -17,7 +17,7 @@ Donc pour éviter cela, nous allons vérifier que les différents packages et se
 Pour cela nous devons modifier le fichier INFO.sh pour ajouter les lignes suivantes:
 
     install_dep_services="nginx pgsql"
-    install_dep_packages="py3k"
+    install_dep_packages="PythonModule"
     start_dep_services="nginx pgsql"
     
 Le service "nginx" a été ajouté pour être plus propre, mais s'il n'était pas démarré ben nous n'aurions jamais pu démarrer le Front-End dans l'étape précédante.
