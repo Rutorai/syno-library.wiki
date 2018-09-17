@@ -1,4 +1,4 @@
-# Java Back-End
+# Back-End Python
 
 Dans cette dernière partie, je parlerai de la connexion de notre Application à un back-end un peu plus dynamique qu'un fichier JSON.
 Nous pourrons alors vérifier que la pagination fonctionne correctement, que le filtre fonctionne également, etc.
@@ -7,22 +7,63 @@ Pour commencer, établissons ce que nous voulons:
 
 1. un gestionnaire de base de données. Personnellement je préfère PostgreSQL. Comme cette base de données est installée par défaut sur un Synology (en tout cas de ce que j'ai pu en vérifier), nous allons l'utiliser ;
 1. une base de donnée, _peut-être un user/password reste à vérifier_ ;
-1. _java si j'ai pas le choix (j'aimerai faire une API comme on en trouve pour les packages officiel) ;_
-1. tomcat7 si on utilise java, ou une autre solution en fonction du point précédent ;
-1. Et pour finir le plus important, ben notre back-end. Il sera peut-être en Java avec Hibernate, Spring, Maven, etc. Je ne le détaille pas, il s'agit d'un rapide back-end. Si vous préférez vous pouvez développer votre propre back-end dans un autre langage.
+1. python (j'aimerai faire une API comme on en trouve pour les packages officiel, je devrais avoir quelques chose de similaire) ;
+1. un serveur Web, supportant l'interface CGI ;
+1. Et pour finir le plus important, ben notre back-end. Il sera en python. Je ne le détaillerai pas, il s'agit d'un rapide back-end et je profite de cette mise à jour de mon projet pour découvrir un peu python. Si vous préférez vous pouvez développer votre propre back-end dans un autre langage.
 
 Normalement PostgreSQL est installé et démarré par défaut. Mais si tel n'était pas le cas ? Ben ça serait la fin du monde !!!
 Donc pour éviter cela, nous allons vérifier que les différents packages et services requis sont bien pré-installés et démarrés.
 
 Pour cela nous devons modifier le fichier INFO.sh pour ajouter les lignes suivantes:
 
-    install_dep_services="apache-web pgsql Tomcat7"
-    install_dep_packages="Tomcat7"
-    start_dep_services="apache-web pgsql"
+    install_dep_services="nginx pgsql"
+    install_dep_packages="py3k"
+    start_dep_services="nginx pgsql"
     
-Le service "apache-web" a été ajouté pour être plus propre, mais s'il n'était pas démarré ben nous n'aurions jamais pu démarrer le Front-End dans l'étape précédante.
+Le service "nginx" a été ajouté pour être plus propre, mais s'il n'était pas démarré ben nous n'aurions jamais pu démarrer le Front-End dans l'étape précédante.
 
-Premièrement nous aurons besoin d'une base de données, il nous faut donc la créer. Pour s'y connecter nous aurons aussi besoin d'un utilisateur. Initialement j'avais utiliser des connections à la base de données de type TCP/IP. Malheureusement, à chaque update de DSM, le fichier est écrasé et c'est lassant de devoir refaire les modifications manuellement. Tout d'abord pour créer un nouvel utilisateur, et le groupe correspondant, on doit créer le fichier "privilege" dans le répertoire "conf" comme ci-dessous :
+Premièrement, nous allons déclarer notre "webapi" pour que celle-ci soit déployée et accessible.
+Pour cela on doit créer le fichier "resource", dans le même répertoire "conf", comme ci-dessous :
+
+    $cd /opt/toolkit/source/syno-library
+    $cat << __EOF__ > ./conf/resource
+    {
+        "webapi-desc": {
+            "apis": [{
+                "type": "cgi",
+                "lib": ["webapi/SynoLibrary.api"],
+                "api-dir": "webapi",
+                "link-name": "syno-library"
+            }]
+        }
+    }
+    __EOF__
+
+Grâce à cette configuration, l'API développée sera accessible à partir de l'url "host:port/webapi/syno-library/xxx".
+Le fichier définissant l'API est le suivant :
+
+    {
+        "SYNOCOMMUNITY.sl.Recipe": {
+            "path": "syno-library/recipes.cgi",
+            "minVersion": 1,
+            "maxVersion": 1,
+            "methods": {
+                "1": ["list"]
+            }
+        },
+        "SYNOCOMMUNITY.sl.Magazine": {
+            "path": "syno-library/magazines.cgi",
+            "minVersion": 1,
+            "maxVersion": 1,
+            "methods": {
+                "1": ["list"]
+            }
+        }
+    }
+
+On y définit 2 "APIs". Ca ressemble globalement à ce qui est fait. Ensuite nous devrons créer le corps de ces APIs (magazines.cgi et recipes.cgi), mais ça ne sera pas détaillé ici.
+
+Ensuite nous aurons besoin d'une base de données, il nous faut donc la créer. Pour s'y connecter nous aurons aussi besoin d'un utilisateur. Initialement j'avais utilisé des connections à la base de données de type TCP/IP. Malheureusement, à chaque update de DSM, le fichier est écrasé et c'est lassant de devoir refaire les modifications manuellement. Tout d'abord pour créer un nouvel utilisateur, et le groupe correspondant, on doit créer le fichier "privilege" dans le répertoire "conf" comme ci-dessous :
 
     $cd /opt/toolkit/source/syno-library
     $cat << __EOF__ > ./conf/privilege
@@ -32,23 +73,31 @@ Premièrement nous aurons besoin d'une base de données, il nous faut donc la cr
     }
     __EOF__
 
-Ensuite nous pouvons créer la base de données. Pour cela on doit créer le fichier "resource", dans le même répertoire que précédemment, comme ci-dessous :
+Ensuite nous pouvons créer la base de données. Pour cela on doit enrichir le fichier "resource", dans le même répertoire que précédemment, comme ci-dessous :
 
     $cd /opt/toolkit/source/syno-library
     $cat << __EOF__ > ./conf/resource
     {
-        "pgsql-db": {
-            "create-user": true,
-            "create-database": [{
-                "db-name": "synolibrary",
-                "db-owner": "synolibrary",
-                "db-encoding": "SQL_ASCII",
-                "db-collision": "skip",
-                "db-enable-lang-c": true
-            }],
-            "drop-db-uninst": true,
-            "drop-user-uninst": true
-        }
+        "webapi-desc": {
+            "apis": [{
+                "type": "cgi",
+                "lib": ["webapi/SynoLibrary.api"],
+                "api-dir": "webapi",
+                "link-name": "syno-library"
+            }]
+        },
+        **"pgsql-db": {**
+            **"create-user": true,**
+            **"create-database": [{**
+                **"db-name": "synolibrary",**
+                **"db-owner": "synolibrary",**
+                **"db-encoding": "SQL_ASCII",**
+                **"db-collision": "skip",**
+                **"db-enable-lang-c": true**
+            **}],**
+            **"drop-db-uninst": true,**
+            **"drop-user-uninst": true**
+        **}**
     }
     __EOF__
 
