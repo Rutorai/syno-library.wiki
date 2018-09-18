@@ -165,6 +165,7 @@ Maintenant que nous avons toutes ces données, nous pouvons mettre à jour le sc
     PACKAGE_TARGET_DIR="/var/packages/syno-library/target"
     
     $PSQL_BIN -U $DB_USER -f ${PACKAGE_TARGET_DIR}/scripts/sql/create.sql $DB_NAME
+    $PSQL_BIN -U $DB_USER -f ${PACKAGE_TARGET_DIR}/scripts/sql/insert.sql $DB_NAME
     
     exit 0
     __EOF__
