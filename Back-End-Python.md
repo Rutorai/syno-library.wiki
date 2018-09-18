@@ -126,7 +126,7 @@ Nous devons également définir les tables à créer. Pour faire simple il s'agi
     COMMIT ;
     __EOF__
     
-Pour bien faire, nous allons aussi insérer un certain nombre de données. Pour faire simple nous créons de nouveau un script qui génèrera plusieurs lignes à insérer :
+Pour bien faire, nous allons aussi insérer un certain nombre de données. Pour faire simple nous créons de nouveau un script qui génèrera plusieurs lignes de code SQL permettant d'insérer des données :
 
     $cd /opt/toolkit/source/syno-library/package/scripts/sql/
     $cat << __EOF__ > ./generate-data.sh
@@ -135,13 +135,13 @@ Pour bien faire, nous allons aussi insérer un certain nombre de données. Pour 
     # Ajout de 50 recettes
     for i in {1..50}
     do
-        echo "insert into t_recipe values (\$i, 'Recette n\$i', 'Description de cette merveilleuse recette n\$i');"
+        echo "insert into t_recipe values (\$i, 'Recette n\$i', 'Description de cette merveilleuse recette n\$i');" > ./insert.sql
     done
     
     # Ajout de 15 magazines
     for i in {1..15}
     do
-        echo "insert into t_magazine values (\$i, 'Magasine n\$i', 'Description de ce merveilleux magasine n\$i');"
+        echo "insert into t_magazine values (\$i, 'Magasine n\$i', 'Description de ce merveilleux magasine n\$i');"> ./insert.sql
     done
     __EOF__
     
