@@ -8,4 +8,3 @@
 1. [Premier Front-End](https://github.com/Rutorai/syno-library/wiki/Premier-Front-End)
 1. [Front-End évolué](https://github.com/Rutorai/syno-library/wiki/Front-End-évolué)
 1. [Back-End Python](https://github.com/Rutorai/syno-library/wiki/Back-End-Python)
-1. [Bye les mauvais(es)](https://github.com/Rutorai/syno-library/wiki/Bye-les-mauvais%28es%29)
