@@ -91,7 +91,7 @@ Ensuite nous pouvons créer la base de données. Pour cela on doit enrichir le f
             **"create-database": [{**
                 **"db-name": "synolibrary",**
                 **"db-owner": "synolibrary",**
-                **"db-encoding": "SQL_ASCII",**
+                **"db-encoding": "UTF8",**
                 **"db-collision": "skip",**
                 **"db-enable-lang-c": true**
             **}],**
@@ -105,10 +105,12 @@ Il s'agit là de prérequis pour pouvoir ensuite créer les tables, etc. utilis�
 
 Nous devons également définir les tables à créer. Pour faire simple il s'agit de deux tables identiques avec trois colonnes: l'identifiant, un titre et une description.
 
-    $mkdir /opt/toolkit/source/syno-library/package/sql/
-    $cd /opt/toolkit/source/syno-library/package/sql/
+    $mkdir /opt/toolkit/source/syno-library/package/scripts/sql/
+    $cd /opt/toolkit/source/syno-library/package/scripts/sql/
     
     $cat << __EOF__ > ./create.sql
+    BEGIN ;
+    
     CREATE TABLE IF NOT EXISTS t_recipe (
         "identifier"    BIGINT			PRIMARY KEY,
         "title"	    CHARACTER VARYING(128)	NOT NULL,
@@ -120,11 +122,13 @@ Nous devons également définir les tables à créer. Pour faire simple il s'agi
         "title"	    CHARACTER VARYING(128)	NOT NULL,
         "description"   CHARACTER VARYING(512)
     );
+    
+    COMMIT ;
     __EOF__
     
-Nous allons aussi insérer un certain nombre de données. Pour faire simple nous créons un script qui génèrera plusieurs lignes à insérer:
+Pour bien faire, nous allons aussi insérer un certain nombre de données. Pour faire simple nous créons de nouveau un script qui génèrera plusieurs lignes à insérer :
 
-    $cd /opt/toolkit/source/syno-library/package/sql/
+    $cd /opt/toolkit/source/syno-library/package/scripts/sql/
     $cat << __EOF__ > ./generate-data.sh
     #!/bin/bash
     
@@ -145,90 +149,31 @@ Ce fichier doit être exécutable et sera lancé lors de la génération du pack
 
     $chmod +x ./generate-data.sh
     
-Maintenant que nous avons toutes ces données, nous pouvons mettre à jour le script shell "preinst". Ce script créera le user pour la DB et la DB elle même. Les deux tables seront créées et quelques données de tests seront ajoutées.
+Maintenant que nous avons toutes ces données, nous pouvons mettre à jour le script shell "postinst". La DB étant déjà créée, ce script créera uniquement les tables et insèrera les quelques données de tests.
 
     $cd /opt/toolkit/source/syno-library/scripts/
-    $cat << __EOF__ > preinst
+    $cat << __EOF__ > postinst
     #!/bin/sh
     
-    psql -U postgres -tAc "select 1 from pg_user where usename='sl_owner';" | grep -q 1
+    DB_USER="synolibrary"
+    DB_NAME="synolibrary"
     
-    if [ \$? -eq 1 ];
-    then
-        psql -U postgres -c "create user sl_owner login encrypted password 'change_me';"
-        psql -U postgres -c "create database sl_db owner sl_owner encoding 'SQL_ASCII';"
-    fi
+    PSQL_BIN="/usr/bin/psql"
     
-    psql -U sl_owner -f \${SYNOPKG_PKGINST_TEMP_DIR}/sql/create.sql sl_db
-    psql -U sl_owner -f \${SYNOPKG_PKGINST_TEMP_DIR}/sql/insert.sql sl_db
+    PACKAGE_TARGET_DIR="/var/packages/syno-library/target"
     
-    COUNT=\$(find / -name webapps -print | wc -l)
-    
-    if [ \$COUNT -eq 1 ];
-    then
-        WEBAPPS_FOLDER=\$(find / -name webapps -print)
-        cp \${SYNOPKG_PKGINST_TEMP_DIR}/war/sl.war \$WEBAPPS_FOLDER
-    else
-        echo "Error \$COUNT occurences of webapps" > \$SYNOPKG_TEMP_LOGFILE
-    fi
+    $PSQL_BIN -U $DB_USER -f ${PACKAGE_TARGET_DIR}/scripts/sql/create.sql $DB_NAME
     
     exit 0
     __EOF__
 
-A contrario, lorsque l'application sera désinstallée. Il faudra bien évidemment faire le ménage et supprimer cette base de données ainsi que l'utilisateur. Pour cela, nous devons mettre à jour le script shell "preuninst".
+A contrario, lorsque l'application sera désinstallée il faudrait bien évidemment faire le ménage et supprimer cette base de données. Heureusement cela se fait automatiquement grâce à la configuration définie dans le ficier "resource".
 
-    $cd /opt/toolkit/source/syno-library/scripts/
-    $cat << __EOF__ > preuninst 
-    #!/bin/sh
-    
-    # Stopping syno-library service
-    # /var/packages/syno-library/scripts/start-stop-status stop
-    
-    COUNT=\$(find / -name webapps -print | wc -l)
-    
-    if [ \$COUNT -eq 1 ];
-    then
-        # Stopping tomcat to remove syno-library package
-        /var/packages/Tomcat7/scripts/start-stop-status stop
-        
-        # Retrieve tomcat webapps folder
-        WEBAPPS_FOLDER=\$(find / -name webapps -exec ls -1 {}/ \\; | grep syno-library)
-        
-        # Remove syno-library package
-        if [ -e \$WEBAPPS_FOLDER/syno-library* ];
-        then
-            rm -rf \$WEBAPPS_FOLDER/syno-library*
-        fi
-    
-        # Restarting tomcat
-        /var/packages/Tomcat7/scripts/start-stop-status start
-    else
-        echo "Error \$COUNT occurences of webapps" > \$SYNOPKG_TEMP_LOGFILE
-    fi
-    
-    psql -U postgres -tAc "select 1 from pg_user where usename='sl_owner';" | grep -q 1
-    
-    if [ \$? -eq 0 ];
-    then
-        psql -U postgres -c "drop database sl_db;"
-        psql -U postgres -c "drop user sl_owner;"
-    fi
-    
-    exit 0
-    __EOF__
-
-Le code source pour la partie backend doit être compilée avant de pouvoir générer le package Synology. Pour cela j'utilise Maven. donc il suffit d'exécuter la commande ci-dessous et de copier le "war" dans le répertoire package/war.
-
-    $mkdir -p /opt/toolkit/source/syno-library/package/war/
-    $cd /opt/toolkit/source/syno-library/backend/
-    $mvn clean install
-    $cp target/sl.war ../package/war/
-
-Précedemment nous utilisions de simples fichiers JSON. Désormais nous allons utiliser les "webservices" exposés par le backend Java. Nous devons donc adapter les "Store" ExtJs qui alimentent les tableaux de notre Front-End. Dans notre cas il y a une légère subtilité, le backend est exposé sur un port différent du Front-End. En temps normale nous utiliserions un proxy JSONP, mais ça n'existait pas encore dans l'ancestrale version utiliséepar Synology. Nous devons donc utiliser le proxy "Ext.data.ScriptTagProxy". L'URL est encodé en dur, c'est pas propre, honte à moi, mais ça me donnera l'occasion d'expliquer comment faire un wizard d'aide à l'installation et d'obtenir des données de l'utilisateur .... et ça dès que j'aurai le temps et surtout compris :-/
+Précedemment nous utilisions de simples fichiers JSON. Désormais nous allons utiliser les "webservices" exposés par le backend Python. Nous devons donc adapter les "Store" ExtJs qui alimentent les tableaux de notre Front-End.
 
 Voilà, tout y est normalement. Il ne reste plus qu'à générer notre package Synology.
 
     $cd /opt/toolkit
-    $./pkgscripts/PkgCreate.py -x0 --no-sign -c syno-library
+    $./pkgscripts-ng/PkgCreate.py -x0 -S -c syno-library
 
 
