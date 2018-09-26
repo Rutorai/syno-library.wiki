@@ -39,29 +39,18 @@ Pour cela on doit créer le fichier "resource", dans le même répertoire "conf"
     }
     __EOF__
 
-Grâce à cette configuration, l'API développée sera accessible à partir de l'url "host:port/webapi/syno-library/xxx".
+Grâce à cette configuration, l'API développée sera accessible à partir de l'url "host:port/webapi/syno-library/syno-library.cgi?list=xxx" (Alors ça ne correspond pas vraiment au formalisme Synology mais bon on s'en rapproche et je ne désespère pas encore de trouver comment ils font. Dans tous les cas je vais peaufiner).
 Le fichier définissant l'API est le suivant :
 
     {
         "SYNOCOMMUNITY.sl.Recipe": {
-            "path": "syno-library/recipes.cgi",
+            "path": "syno-library/syno-library.cgi",
             "minVersion": 1,
-            "maxVersion": 1,
-            "methods": {
-                "1": ["list"]
-            }
-        },
-        "SYNOCOMMUNITY.sl.Magazine": {
-            "path": "syno-library/magazines.cgi",
-            "minVersion": 1,
-            "maxVersion": 1,
-            "methods": {
-                "1": ["list"]
-            }
+            "maxVersion": 1
         }
     }
 
-On y définit 2 "APIs". Ca ressemble globalement à ce qui est fait. Ensuite nous devrons créer le corps de ces APIs (magazines.cgi et recipes.cgi), mais ça ne sera pas détaillé ici.
+On y définit une "API". Ca ressemble globalement à ce qui est fait. Ensuite nous devrons créer le corps de cette API (syno-library.cgi), mais ça ne sera pas détaillé ici.
 
 Ensuite nous aurons besoin d'une base de données, il nous faut donc la créer. Pour s'y connecter nous aurons aussi besoin d'un utilisateur. Initialement j'avais utilisé des connections à la base de données de type TCP/IP. Malheureusement, à chaque update de DSM, le fichier est écrasé et c'est lassant de devoir refaire les modifications manuellement. Tout d'abord pour créer un nouvel utilisateur, et le groupe correspondant, on doit créer le fichier "privilege" dans le répertoire "conf" comme ci-dessous :
 
