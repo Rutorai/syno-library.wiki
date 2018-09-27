@@ -58,7 +58,14 @@ Ensuite nous aurons besoin d'une base de données, il nous faut donc la créer. 
     $cat << __EOF__ > ./conf/privilege
     {
         "username": "synolibrary",
-        "groupname": "synolibrary"
+        "groupname": "synolibrary",
+	"ctrl-script":[{ 
+            "action": "postinst", 
+            "run-as": "root"    
+        }, { 
+            "action": "postuninst", 
+            "run-as": "root" 
+        }]
     }
     __EOF__
 
@@ -151,10 +158,8 @@ Maintenant que nous avons toutes ces données, nous pouvons mettre à jour le sc
     
     PSQL_BIN="/usr/bin/psql"
     
-    PACKAGE_TARGET_DIR="/var/packages/syno-library/target"
-    
-    $PSQL_BIN -U $DB_USER -f ${PACKAGE_TARGET_DIR}/scripts/sql/create.sql $DB_NAME
-    $PSQL_BIN -U $DB_USER -f ${PACKAGE_TARGET_DIR}/scripts/sql/insert.sql $DB_NAME
+    $PSQL_BIN -U $DB_USER -f $SYNOPKG_PKGDEST/scripts/sql/create.sql $DB_NAME
+    $PSQL_BIN -U $DB_USER -f $SYNOPKG_PKGDEST/scripts/sql/insert.sql $DB_NAME
     
     exit 0
     __EOF__
