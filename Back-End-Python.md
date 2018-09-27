@@ -6,7 +6,7 @@ Nous pourrons alors vérifier que la pagination fonctionne correctement, que le 
 Pour commencer, établissons ce que nous voulons:
 
 1. un gestionnaire de base de données. Personnellement je préfère PostgreSQL. Comme cette base de données est installée par défaut sur un Synology (en tout cas de ce que j'ai pu en vérifier), nous allons l'utiliser ;
-1. une base de donnée, _peut-être un user/password reste à vérifier_ ;
+1. une base de donnée, peut-être un user (pas besoin de password) ;
 1. python (j'aimerai faire une API comme on en trouve pour les packages officiel, je devrais avoir quelques chose de similaire) ;
 1. un serveur Web, supportant l'interface CGI ;
 1. Et pour finir le plus important, ben notre back-end. Il sera en python. Je ne le détaillerai pas, il s'agit d'un rapide back-end et je profite de cette mise à jour de mon projet pour découvrir un peu python. Si vous préférez vous pouvez développer votre propre back-end dans un autre langage.
