@@ -3,11 +3,11 @@
 La première chose à faire était de créer mon environnement. J'ai donc lu, maintes et maintes fois, la documentation gratieusement mise à disposition par Synology Inc. Et oui plusieurs fois, car j'avais parfois l'impression d'avoir raté un truc, mais en fait je pense que ce truc avait été oublié lors de la rédaction :-(
 
 Vous pouvez trouver cette documentation [ici](https://global.download.synology.com/download/Document/DeveloperGuide/DSM_Developer_Guide_6.0.pdf)
-Il s'agit de la version pour DSM 6.0, c'est la dernière disponible sur le site de Synology (Si vous avez un lien vers une version plus à jour n'hésitez pas à me l'envoyer, un grand merci d'avance).
+Il s'agit de la version pour DSM 6.0, c'est la dernière disponible sur le site de Synology au moment où j'écris ces quelques lignes (Si vous avez un lien vers une version plus à jour n'hésitez pas à me l'envoyer, un grand merci d'avance).
 
-Je ne travaille que sous Linux. Donc dans les lignes qui suivent, toutes les commandes seront supposées être exécutées sur un système Linux. Vous avez uniquement besoin de votre distrib Linux préférée, du temps et de la patience. Je me suis basé sur l'environnement de base dont l'installation est "expliquée" dans la documentation officielle. J'aurai pu utiliser l'environnement mis en place par la communauté, mais je ne l'ai vu que trop tard.  
+Je ne travaille que sous Linux. Donc dans la suite de ce wiki, toutes les commandes seront supposées être exécutées sur un système Linux. Vous avez uniquement besoin de votre distrib Linux préférée, du temps et de la patience. Je me suis basé sur l'environnement de base dont l'installation est "expliquée" dans la documentation officielle. J'aurai pu utiliser l'environnement mis en place par la communauté, mais je ne l'ai vu que trop tard.  
  
-Ce qu'il faut savoir dans un premier temps c'est qu'il faut avoir les accès "root" ou sudo, bien que cela ne soit pas utile en théorie pour cette application. Malheureusement, en supposant qu'on ait le choix, je n'ai pas encore cherché comment faire sans.
+Ce qu'il faut savoir dans un premier temps c'est qu'il faut avoir les accès "root" ou sudo, bien que cela ne soit pas utile en théorie pour cette application. Malheureusement, en supposant qu'on ait le choix, je n'ai pas encore trouvé, ni cherché d'ailleurs, comment faire sans.
 
 1. Premièrement on doit définir où placer le SDK de synology, personnellement j'ai choisi de le placer dans /opt/toolkit
 
