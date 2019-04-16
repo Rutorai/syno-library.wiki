@@ -4,7 +4,7 @@ Dans cette seconde version de notre package nous allons créer un petit front to
 
 Nous devons dans un premier temps mettre à jour le numéro de version dans le fichiers INFO.sh et SynoBuildConf/install
 
-Nous allons commencer par créer une fenêtre relativement simple qui sera décrite dans le fichier ***syno-library.js***
+Nous allons commencer par créer une fenêtre relativement simple qui sera décrite dans le fichier ***syno-library.js***.
 Dans ce fichier nous devons définir le "namespace" de l'application. Cela permet de créer notre classe contenant la définition de notre fenêtre, sans risquer d'écraser une classe ayant le même nom et créée par quelqu'un d'autre mais n'ayant rien à voir avec notre application. Généralement le namespace des applications créées par la communauté est préfixé par "SYNOCOMMUNITY". Une application est ensuite définit par deux classes:
 
 1. L'une devant hériter de SYNO.SDS.AppInstance qui définit chaque instance de l'application démarrée
