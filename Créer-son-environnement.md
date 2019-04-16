@@ -13,10 +13,10 @@ Ce qu'il faut savoir dans un premier temps c'est qu'il faut avoir les accès "ro
 
         mkdir -p /opt/toolkit
 
-2. Bon maintenant il faut le télécharger ce fameux toolkit. Depuis la version 6.0, le repository de ce toolkit a changé (j'utilise un fork dans l'espoir d'ajouter des fonctionnalités) :
+2. Bon maintenant il faut le télécharger ce fameux toolkit. Depuis la version 6.0, le repository de ce toolkit a changé :
 
         $cd /opt/toolkit
-        $git clone https://github.com/Rutorai/pkgscripts-ng
+        $git clone https://github.com/SynologyOpenSource/pkgscripts-ng
         Cloning into 'pkgscripts-ng'...
         remote: Counting objects: 195, done.
         remote: Total 195 (delta 0), reused 0 (delta 0), pack-reused 195
