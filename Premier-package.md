@@ -153,7 +153,7 @@ Quelques informations supplémentaires sont nécessaires mais elles peuvent êtr
     pkg_dump_info
     __EOF__
 
-Etfinalement comme à chaque fois, le script doit être exécutable:
+Et finalement comme à chaque fois, le script doit être exécutable:
 
     $chmod +x INFO.sh
 
