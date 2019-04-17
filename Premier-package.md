@@ -79,7 +79,7 @@ Le premier fichier est nommé "build", c'est un script shell qui est appelé pou
 
     $echo 'exit 0' > ./SynoBuildConf/build
 
-Le second fichier est nommé "depends", il définit la liste des dépendences dont aura besoin PkgCreate pour générer notre package. Pour le moment, nous n'avons aucune dépendence, mais il ne peut pas être vide car nous devons définir la plateforme cible.
+Le second fichier est nommé "depends", il définit la liste des dépendences dont aura besoin PkgCreate pour générer notre package. Pour le moment, nous n'avons aucune dépendance, mais il ne peut pas être vide car nous devons définir la plateforme cible.
 
     $cat << __EOF__ > ./SynoBuildConf/depends
     [BuildDependent]
