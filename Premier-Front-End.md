@@ -56,7 +56,7 @@ Toutes les traductions que nous définissons sont accessibles avec la fonctions 
     echo -e "\n[body]\nhw=Hello World !" >> enu/strings
     echo -e "\n[body]\nhw=Hello World !" >> fre/strings
 
-Il faut désormais décrire comment l'application peut être exécutée. En effet, en cliquant sur l'icône de notre application qu'est-ce-qu'il faut faire ? Quel fichier utiliser ? Est-il possible d'y avoir plusieurs fenêtres d'ouvertes en même temps ? Cela se fait grace au fichier "config". Il s'agit d'un fichier JSON décrivant notre application. Le type d'application est "app". Le titre et la description seront ceux déjà renseigné dans les fichiers de traductions, que se trouveront dans le répertoire "texts". Nous en profiterons pour mettre un titre et une description un peu plus echerché, sans faire trop d'effort. 
+Il faut désormais décrire comment l'application peut être exécutée. En effet, en cliquant sur l'icône de notre application qu'est-ce-qu'il faut faire ? Quel fichier utiliser ? Est-il possible d'y avoir plusieurs fenêtres d'ouvertes en même temps ? Cela se fait grace au fichier "config". Il s'agit d'un fichier JSON décrivant notre application. Le type d'application est "app". Le titre et la description seront ceux déjà renseigné dans les fichiers de traductions, qui se trouveront dans le répertoire "texts". Nous en profiterons pour mettre un titre et une description un peu plus recherché, sans faire trop d'effort. 
 Pour notre application il n'y aura qu'une seule instance possible.
 
     cd /opt/toolkit/source/syno-library/package/ui
@@ -102,7 +102,7 @@ Voilà, on peut regénérer le package pour le déployer
 
     cd /opt/toolkit/
     
-    ./pkgscripts/PkgCreate.py -x0 -S -c syno-library
+    ./pkgscripts-ng/PkgCreate.py -x0 -S -c syno-library
 
 Une fois déployée, nous avons une nouvelle icône dans la liste des application. Nous pouvons alors ouvrir notre belle application et voir une magnifique fenêtre vide ou presque contenant le libellé "Hello World".
 
