@@ -17,9 +17,10 @@ Voilà, maintenant que vous connaissez le cheminement suivi, nous allons pouvoir
 
 Il va nous falloir deux fichiers JSON pour alimenter nos tableaux :
 
-    $mkdir /opt/toolkit/source/syno-library/package/ui/data/
-    $cd /opt/toolkit/source/syno-library/package/ui/data/
-    $cat << __EOF__ > magazines.json
+    mkdir /opt/toolkit/source/syno-library/package/ui/data/
+    cd /opt/toolkit/source/syno-library/package/ui/data/
+    
+    cat << __EOF__ > magazines.json
     {
         "result": [{
             "identifier": 0,
@@ -47,7 +48,7 @@ Il va nous falloir deux fichiers JSON pour alimenter nos tableaux :
     }
     __EOF__
     
-    $cat << __EOF__ > recipes.json
+    cat << __EOF__ > recipes.json
     {
         "result": [{
             "identifier": 0,
@@ -77,25 +78,25 @@ Il va nous falloir deux fichiers JSON pour alimenter nos tableaux :
 
 Nous avons également besoin d'ajouter quelques traductions:
 
-    $cd /opt/toolkit/source/syno-library/package/ui/texts
+    cd /opt/toolkit/source/syno-library/package/ui/texts
     
-    $echo "magazine=Magazine" >> ./enu/strings
-    $echo "recipe=Recipe" >> ./enu/strings
-    $echo "search=Search" >> ./enu/strings
-    $echo "identifier=Identifier" >> ./enu/strings
-    $echo "title=Title" >> ./enu/strings
-    $echo "description=Description" >> ./enu/strings
+    echo "magazine=Magazine" >> ./enu/strings
+    echo "recipe=Recipe" >> ./enu/strings
+    echo "search=Search" >> ./enu/strings
+    echo "identifier=Identifier" >> ./enu/strings
+    echo "title=Title" >> ./enu/strings
+    echo "description=Description" >> ./enu/strings
     
-    $echo "magazine=Magasine" >> ./fre/strings
-    $echo "recipe=Recette" >> ./fre/strings
-    $echo "search=Chercher" >> ./fre/strings
-    $echo "identifier=Identifiant" >> ./fre/strings
-    $echo "title=Titre" >> ./fre/strings
-    $echo "description=Description" >> ./fre/strings
+    echo "magazine=Magasine" >> ./fre/strings
+    echo "recipe=Recette" >> ./fre/strings
+    echo "search=Chercher" >> ./fre/strings
+    echo "identifier=Identifiant" >> ./fre/strings
+    echo "title=Titre" >> ./fre/strings
+    echo "description=Description" >> ./fre/strings
     
 Pour bien faire, il faudrait enlever la clé ***"hw"*** précédemment utilisé pour le libellé "Hello World" mais cela n'est pas dérrangeant en soi. 
     
-Précédemment j'avais expliqué que pour avoir le libellé traduit il fallait utiliser la fonction "_TT", or vous l'aurez peut être remaqué, mais dans le fichier syno-library.js parfois j'utilise la fonction "_T" qui a une signature différente. En effet pour utiliser les fichiers de traductions présent dans DSM cette méthode est à privilégier.
+Précédemment j'avais expliqué que pour avoir le libellé traduit il fallait utiliser la fonction "_TT", or vous l'aurez peut être remaqué, dans le fichier syno-library.js parfois j'utilise la fonction "_T" qui a une signature différente. En effet pour utiliser les fichiers de traductions présent dans DSM cette méthode est à privilégier.
 
 Finalement, nous devons modifier le "syno-library.js" qui contient la définition de l'écran:
 
