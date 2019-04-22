@@ -5,11 +5,11 @@ Nous pourrons alors vérifier que la pagination fonctionne correctement, que le 
 
 Pour commencer, établissons ce que nous voulons:
 
-1. un gestionnaire de base de données. Personnellement je préfère PostgreSQL. Comme cette base de données est installée par défaut sur un Synology (en tout cas de ce que j'ai pu en vérifier), nous allons l'utiliser ;
-1. une base de donnée, peut-être un user (pas besoin de password) ;
-1. python (j'aimerai faire une API comme on en trouve pour les packages officiel, je devrais avoir quelques chose de similaire) ;
-1. un serveur Web, supportant l'interface CGI ;
-1. Et pour finir le plus important, ben notre back-end. Il sera en python. Je ne le détaillerai pas, il s'agit d'un rapide back-end et je profite de cette mise à jour de mon projet pour découvrir un peu python. Si vous préférez vous pouvez développer votre propre back-end dans un autre langage.
+1. Un gestionnaire de base de données. Personnellement je préfère PostgreSQL. Comme cette base de données est installée par défaut sur un Synology (en tout cas de ce que j'ai pu en vérifier), nous allons l'utiliser ;
+1. Une base de donnée, peut-être un user (pas besoin de password) ;
+1. Python (j'aimerai faire une API comme on en trouve pour les packages officiel, je devrais avoir quelques chose de similaire) ;
+1. Un serveur Web, supportant l'interface CGI ;
+1. Et pour finir, le plus important, ben notre back-end. Il sera en python. Je ne le détaillerai pas, il s'agit d'un rapide back-end et je profite de cette mise à jour de mon projet pour découvrir un peu python. Si vous préférez vous pouvez développer votre propre back-end dans un autre langage.
 
 Normalement PostgreSQL est installé et démarré par défaut. Mais si tel n'était pas le cas ? Ben ça serait la fin du monde !!!
 Donc pour éviter cela, nous allons vérifier que les différents packages et services requis sont bien pré-installés et démarrés.
@@ -20,13 +20,15 @@ Pour cela nous devons modifier le fichier INFO.sh pour ajouter les lignes suivan
     install_dep_packages="PythonModule"
     start_dep_services="nginx pgsql"
     
-Le service "nginx" a été ajouté pour être plus propre, mais s'il n'était pas démarré ben nous n'aurions jamais pu démarrer le Front-End dans l'étape précédante.
+Le service "nginx" a été ajouté pour être plus propre, mais s'il n'était pas démarré ben nous n'aurions jamais pu démarrer le Front-End dans l'étape précédente.
 
 Premièrement, nous allons déclarer notre "webapi" pour que celle-ci soit déployée et accessible.
 Pour cela on doit créer le fichier "resource", dans le même répertoire "conf", comme ci-dessous :
 
-    $cd /opt/toolkit/source/syno-library
-    $cat << __EOF__ > ./conf/resource
+    mkdir -p /opt/toolkit/source/syno-library/conf
+    cd /opt/toolkit/source/syno-library
+    
+    cat << __EOF__ > ./conf/resource
     {
         "webapi-desc": {
             "apis": [{
@@ -43,7 +45,7 @@ Grâce à cette configuration, l'API développée sera accessible à partir de l
 Le fichier définissant l'API est le suivant :
 
     {
-        "SYNOCOMMUNITY.sl.Recipe": {
+        "SYNOCOMMUNITY.sl.SynoLibraryAPI": {
             "path": "syno-library/syno-library.cgi",
             "minVersion": 1,
             "maxVersion": 1
@@ -54,12 +56,13 @@ On y définit une "API". Ca ressemble globalement à ce qui est fait. Ensuite no
 
 Ensuite nous aurons besoin d'une base de données, il nous faut donc la créer. Pour s'y connecter nous aurons aussi besoin d'un utilisateur. Initialement j'avais utilisé des connections à la base de données de type TCP/IP. Malheureusement, à chaque update de DSM, le fichier est écrasé et c'est lassant de devoir refaire les modifications manuellement. Tout d'abord pour créer un nouvel utilisateur, et le groupe correspondant, on doit créer le fichier "privilege" dans le répertoire "conf" comme ci-dessous :
 
-    $cd /opt/toolkit/source/syno-library
-    $cat << __EOF__ > ./conf/privilege
+    cd /opt/toolkit/source/syno-library
+    
+    cat << __EOF__ > ./conf/privilege
     {
         "username": "synolibrary",
         "groupname": "synolibrary",
-	"ctrl-script":[{ 
+        "ctrl-script":[{ 
             "action": "postinst", 
             "run-as": "root"    
         }, { 
@@ -71,8 +74,9 @@ Ensuite nous aurons besoin d'une base de données, il nous faut donc la créer. 
 
 Ensuite nous pouvons créer la base de données. Pour cela on doit enrichir le fichier "resource", dans le même répertoire que précédemment, comme ci-dessous :
 
-    $cd /opt/toolkit/source/syno-library
-    $cat << __EOF__ > ./conf/resource
+    cd /opt/toolkit/source/syno-library
+    
+    cat << __EOF__ > ./conf/resource
     {
         "webapi-desc": {
             "apis": [{
@@ -82,18 +86,18 @@ Ensuite nous pouvons créer la base de données. Pour cela on doit enrichir le f
                 "link-name": "syno-library"
             }]
         },
-        **"pgsql-db": {**
-            **"create-user": true,**
-            **"create-database": [{**
-                **"db-name": "synolibrary",**
-                **"db-owner": "synolibrary",**
-                **"db-encoding": "UTF8",**
-                **"db-collision": "skip",**
-                **"db-enable-lang-c": true**
-            **}],**
-            **"drop-db-uninst": true,**
-            **"drop-user-uninst": true**
-        **}**
+        "pgsql-db": {
+            "create-user": true,
+            "create-database": [{
+                "db-name": "synolibrary",
+                "db-owner": "synolibrary",
+                "db-encoding": "UTF8",
+                "db-collision": "skip",
+                "db-enable-lang-c": true
+            }],
+            "drop-db-uninst": true,
+            "drop-user-uninst": true
+        }
     }
     __EOF__
 
@@ -101,10 +105,10 @@ Il s'agit là de prérequis pour pouvoir ensuite créer les tables, etc. utilis�
 
 Nous devons également définir les tables à créer. Pour faire simple il s'agit de deux tables identiques avec trois colonnes: l'identifiant, un titre et une description.
 
-    $mkdir /opt/toolkit/source/syno-library/package/scripts/sql/
-    $cd /opt/toolkit/source/syno-library/package/scripts/sql/
+    mkdir -p /opt/toolkit/source/syno-library/package/scripts/sql/
+    cd /opt/toolkit/source/syno-library/package/scripts/sql/
     
-    $cat << __EOF__ > ./create.sql
+    cat << __EOF__ > ./create.sql
     BEGIN ;
     
     CREATE TABLE IF NOT EXISTS t_recipe (
@@ -124,8 +128,9 @@ Nous devons également définir les tables à créer. Pour faire simple il s'agi
     
 Pour bien faire, nous allons aussi insérer un certain nombre de données. Pour faire simple nous créons de nouveau un script qui génèrera plusieurs lignes de code SQL permettant d'insérer des données :
 
-    $cd /opt/toolkit/source/syno-library/package/scripts/sql/
-    $cat << __EOF__ > ./generate-data.sh
+    cd /opt/toolkit/source/syno-library/package/scripts/sql/
+    
+    cat << __EOF__ > ./generate-data.sh
     #!/bin/bash
     
     echo "" > ./insert.sql
@@ -145,12 +150,15 @@ Pour bien faire, nous allons aussi insérer un certain nombre de données. Pour 
     
 Ce fichier doit être exécutable et sera lancé avant la génération du package.
 
-    $chmod +x ./generate-data.sh
+    cd /opt/toolkit/source/syno-library/package/scripts/sql/
+    
+    chmod +x ./generate-data.sh
     
 Maintenant que nous avons toutes ces données, nous pouvons mettre à jour le script shell "postinst". La DB étant déjà créée, ce script créera uniquement les tables et insèrera les quelques données de tests.
 
-    $cd /opt/toolkit/source/syno-library/scripts/
-    $cat << __EOF__ > postinst
+    cd /opt/toolkit/source/syno-library/scripts/
+    
+    cat << __EOF__ > postinst
     #!/bin/sh
     
     DB_USER="synolibrary"
@@ -170,7 +178,8 @@ Précedemment nous utilisions de simples fichiers JSON. Désormais nous allons u
 
 Voilà, tout y est normalement. Il ne reste plus qu'à générer notre package Synology.
 
-    $cd /opt/toolkit
-    $./pkgscripts-ng/PkgCreate.py -x0 -S -c syno-library
+    cd /opt/toolkit
+    
+    ./pkgscripts-ng/PkgCreate.py -x0 -S -c syno-library
 
 
