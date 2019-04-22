@@ -12,8 +12,9 @@ Dans ce fichier nous devons définir le "namespace" de l'application. Cela perme
 
 Nous allons donc créer un fichier "syno-library.js" qui contiendra la définition de ces deux classes.
 
-    $cd /opt/toolkit/source/syno-library/package/ui
-    $cat << __EOF__ > syno-library.js
+    cd /opt/toolkit/source/syno-library/package/ui
+    
+    cat << __EOF__ > syno-library.js
     // Namespace definition
     Ext.ns("SYNOCOMMUNITY.sl");
     
@@ -50,15 +51,17 @@ Nous allons donc créer un fichier "syno-library.js" qui contiendra la définiti
 Notre fenêtre, très simple, sera redimensionnable avec une taille initiale de 700x350 px et contiendra le libellé "Hello World !". Ce libellé sera rajouté aux fichiers de traduction sous la catégorie "body avec la clé "hw".
 Toutes les traductions que nous définissons sont accessibles avec la fonctions _TT, à laquelle on doit donner le nom de l'instance, la catégorie et la clé.
 
-    $cd /opt/toolkit/source/syno-library/package/ui/texts
-    $echo -e "\n[body]\nhw=Hello World !" >> enu/strings
-    $echo -e "\n[body]\nhw=Hello World !" >> fre/strings
+    cd /opt/toolkit/source/syno-library/package/ui/texts
+    
+    echo -e "\n[body]\nhw=Hello World !" >> enu/strings
+    echo -e "\n[body]\nhw=Hello World !" >> fre/strings
 
 Il faut désormais décrire comment l'application peut être exécutée. En effet, en cliquant sur l'icône de notre application qu'est-ce-qu'il faut faire ? Quel fichier utiliser ? Est-il possible d'y avoir plusieurs fenêtres d'ouvertes en même temps ? Cela se fait grace au fichier "config". Il s'agit d'un fichier JSON décrivant notre application. Le type d'application est "app". Le titre et la description seront ceux déjà renseigné dans les fichiers de traductions, que se trouveront dans le répertoire "texts". Nous en profiterons pour mettre un titre et une description un peu plus echerché, sans faire trop d'effort. 
 Pour notre application il n'y aura qu'une seule instance possible.
 
-    $cd /opt/toolkit/source/syno-library/package/ui
-    $cat << __EOF__ > config
+    cd /opt/toolkit/source/syno-library/package/ui
+    
+    cat << __EOF__ > config
     {
         "syno-library.js": {
             "SYNOCOMMUNITY.sl.AppInstance": {
@@ -86,7 +89,7 @@ Pour notre application il n'y aura qu'une seule instance possible.
 Dernière chose avant de pouvoir déployer notre package, il faut mettre à jour le fichier INFO.sh pour y préciser le répertoire contenant l'interface utilisateur (ui) et le nom de la classe définissant une instance de l'application.
 Pour que le package soit bien repris dans la catégorie "Third Party" dans le "Package manager", nous pouvons également mettre à jour la propriété thirdparty
 
-    $cd /opt/toolkit/source/syno-library
+    cd /opt/toolkit/source/syno-library
    
     Lignes à rajouter:
    
@@ -97,6 +100,8 @@ Pour que le package soit bien repris dans la catégorie "Third Party" dans le "P
 
 Voilà, on peut regénérer le package pour le déployer
 
+    cd /opt/toolkit/
+    
     ./pkgscripts/PkgCreate.py -x0 -S -c syno-library
 
 Une fois déployée, nous avons une nouvelle icône dans la liste des application. Nous pouvons alors ouvrir notre belle application et voir une magnifique fenêtre vide ou presque contenant le libellé "Hello World".
