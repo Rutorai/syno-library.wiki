@@ -4,11 +4,11 @@ Ok donc on est prêt pour développer notre première application qui risque d'�
 
 D'abord, créons le répertoire qui contiendra les sources de toutes nos applications
 
-    $mkdir -p /opt/toolkit/source/
+    mkdir -p /opt/toolkit/source/
 
 Pour l'instant, ce répertoire est vide, nous allons y créer le répertoire pour notre première application qu'on nommera ***syno-library***.
 
-    $mkdir -p /opt/toolkit/source/syno-library
+    mkdir -p /opt/toolkit/source/syno-library
 
 Une fois terminé, nous devrions avoir les répertoires suivants: 
 
@@ -23,7 +23,7 @@ Une fois terminé, nous devrions avoir les répertoires suivants:
         + scripts
         + SynoBuildConf
 
-Le répertoire "scripts" contient tous les scripts shell exécutés lors le déploiement initial, la mise à jour, etc du package. Le répertoire "SynoBuildConf" contient les informations nécessaires à la génération du package lui-même. Pour finir, le répertoire "package" contient tous les fichiers à déployer.
+Le répertoire "scripts" contient tous les scripts shell exécutés lors le déploiement initial, la mise à jour, etc. du package. Le répertoire "SynoBuildConf" contient les informations nécessaires à la génération du package lui-même. Pour finir, le répertoire "package" contient tous les fichiers à déployer.
 
 Nous aurons besoin d'un logo, personnellement j'en ai déjà choisi un. Il nous le faut dans plusieurs tailles: 16px, 24px, 32px, 36px, 48px, 64px, 72px, 128px, 144px, 256px. Je ne suis pas sûr que toutes ces tailles soient vraiment nécessaires, .... mais bon pour éviter tout souci.
 
@@ -31,57 +31,67 @@ J'ai choisi cette icône: http://www.iconarchive.com/show/animal-icons-by-martin
 
 J'ai créé un nouveau répertoire et j'y ai enregistré toutes ces images. Elles seront nécessaires, certaines du moins, plus tard lorsque nous développerons le "front" de notre application.
 
-    $mkdir -p /opt/toolkit/source/syno-library/package/ui/images
+    mkdir -p /opt/toolkit/source/syno-library/package/ui/images
 
-    $cd /opt/toolkit/source/syno-library/package/ui/images
+    cd /opt/toolkit/source/syno-library/package/ui/images
 
-    $wget http://icons.iconarchive.com/icons/martin-berube/animal/256/wolf-icon.png --output-document syno-library_256.png
-    $wget http://icons.iconarchive.com/icons/martin-berube/animal/256/wolf-icon.png --output-document syno-library_144.png
-    $wget http://icons.iconarchive.com/icons/martin-berube/animal/128/wolf-icon.png --output-document syno-library_128.png
-    $wget http://icons.iconarchive.com/icons/martin-berube/animal/128/wolf-icon.png --output-document syno-library_72.png
-    $wget http://icons.iconarchive.com/icons/martin-berube/animal/64/wolf-icon.png --output-document syno-library_64.png
-    $wget http://icons.iconarchive.com/icons/martin-berube/animal/48/wolf-icon.png --output-document syno-library_48.png
-    $wget http://icons.iconarchive.com/icons/martin-berube/animal/48/wolf-icon.png --output-document syno-library_36.png
-    $wget http://icons.iconarchive.com/icons/martin-berube/animal/32/wolf-icon.png --output-document syno-library_32.png
-    $wget http://icons.iconarchive.com/icons/martin-berube/animal/24/wolf-icon.png --output-document syno-library_24.png
-    $wget http://icons.iconarchive.com/icons/martin-berube/animal/16/wolf-icon.png --output-document syno-library_16.png
+    wget http://icons.iconarchive.com/icons/martin-berube/animal/256/wolf-icon.png --output-document syno-library_256.png
+    wget http://icons.iconarchive.com/icons/martin-berube/animal/256/wolf-icon.png --output-document syno-library_144.png
+    wget http://icons.iconarchive.com/icons/martin-berube/animal/128/wolf-icon.png --output-document syno-library_128.png
+    wget http://icons.iconarchive.com/icons/martin-berube/animal/128/wolf-icon.png --output-document syno-library_72.png
+    wget http://icons.iconarchive.com/icons/martin-berube/animal/64/wolf-icon.png --output-document syno-library_64.png
+    wget http://icons.iconarchive.com/icons/martin-berube/animal/48/wolf-icon.png --output-document syno-library_48.png
+    wget http://icons.iconarchive.com/icons/martin-berube/animal/48/wolf-icon.png --output-document syno-library_36.png
+    wget http://icons.iconarchive.com/icons/martin-berube/animal/32/wolf-icon.png --output-document syno-library_32.png
+    wget http://icons.iconarchive.com/icons/martin-berube/animal/24/wolf-icon.png --output-document syno-library_24.png
+    wget http://icons.iconarchive.com/icons/martin-berube/animal/16/wolf-icon.png --output-document syno-library_16.png
 
 Nous avons également besoin de cette icône dans deux tailles différentes pour l'afficher au sein du "Package Manager", nous copions donc celle qui nous intéresse et les renommons 
 
-    $cp syno-library_256.png ../../../PACKAGE_ICON_256.PNG
-    $cp syno-library_72.png ../../../PACKAGE_ICON.PNG    
+    cd /opt/toolkit/source/syno-library/package/ui/images
+
+    cp syno-library_256.png ../../../PACKAGE_ICON_256.PNG
+    cp syno-library_72.png ../../../PACKAGE_ICON.PNG    
 
 Si vous avez fait attention, vous aurez remarqué que certaines images n'existent pas dans les tailles souhaitées, donc je les ai téléchargées dans des tailles plus grandes et grâce à Gimp je les redimensionnerai. Vous aurez également remarqué que j'ai renommé les images pour respecter le pattern spécifique: {PACKAGE_NAME}_{SIZE}.{ext}
 
 Notre semblant d'application "Hello World" ne requière aucun shell script pour le moment, mais avec DSM v6 ils doivent être présent donc nous allons les créer. Pour le moment il ne feront rien, mais plus tard nous les exploiterons et donc nous les expliquerons.
 
-    $cd /opt/toolkit/source/syno-library/
-    $mkdir -p /opt/toolkit/source/syno-library/scripts
-
-    $echo -e '#!/bin/sh\nexit 0' > ./scripts/postinst
-    $echo -e '#!/bin/sh\nexit 0' > ./scripts/postuninst
-    $echo -e '#!/bin/sh\nexit 0' > ./scripts/postupgrade
-    $echo -e '#!/bin/sh\nexit 0' > ./scripts/preinst
-    $echo -e '#!/bin/sh\nexit 0' > ./scripts/preuninst
-    $echo -e '#!/bin/sh\nexit 0' > ./scripts/preupgrade
-    $echo -e '#!/bin/sh\nexit 0' > ./scripts/start-stop-status
+    mkdir -p /opt/toolkit/source/syno-library/scripts
+    
+    cd /opt/toolkit/source/syno-library/
+    
+    echo -e '#!/bin/sh\nexit 0' > ./scripts/postinst
+    echo -e '#!/bin/sh\nexit 0' > ./scripts/postuninst
+    echo -e '#!/bin/sh\nexit 0' > ./scripts/postupgrade
+    echo -e '#!/bin/sh\nexit 0' > ./scripts/preinst
+    echo -e '#!/bin/sh\nexit 0' > ./scripts/preuninst
+    echo -e '#!/bin/sh\nexit 0' > ./scripts/preupgrade
+    echo -e '#!/bin/sh\nexit 0' > ./scripts/start-stop-status
 
 Pour fonctionner, ces scripts doivent bien sûr être exécutables. DSM ne se plaint pas, mais rien ne se passe et ça peut prendre du temps avant de comprendre d'où vient le problème, croyez en mon expérience :-(.
 
-    $chmod +x ./scripts/*
+    cd /opt/toolkit/source/syno-library/
+    
+    chmod +x ./scripts/*
 
 Le dernier répertoire à créer est "SynoBuildConf". Comme déjà expliqué, ce répertoire contient 3 fichiers utilisés pour générer le package:
 
-    $cd /opt/toolkit/source/syno-library/
-    $mkdir -p /opt/toolkit/source/syno-library/SynoBuildConf
+    cd /opt/toolkit/source/syno-library/
+    
+    mkdir -p /opt/toolkit/source/syno-library/SynoBuildConf
 
 Le premier fichier est nommé "build", c'est un script shell qui est appelé pour builder/compiler le projet (code C par exemple). Pour le moment ce script peut être vide.
 
-    $echo 'exit 0' > ./SynoBuildConf/build
+    cd /opt/toolkit/source/syno-library/
+    
+    echo 'exit 0' > ./SynoBuildConf/build
 
 Le second fichier est nommé "depends", il définit la liste des dépendences dont aura besoin PkgCreate pour générer notre package. Pour le moment, nous n'avons aucune dépendance, mais il ne peut pas être vide car nous devons définir la plateforme cible.
 
-    $cat << __EOF__ > ./SynoBuildConf/depends
+    cd /opt/toolkit/source/syno-library/
+    
+    cat << __EOF__ > ./SynoBuildConf/depends
     [BuildDependent]
     # each line here is a dependent project
     
@@ -115,8 +125,9 @@ Les fichiers de traduction sont globalement des fichiers de propriétés standar
 
 Pour l'anglais:
 
-    $cd /opt/toolkit/source/syno-library/package/ui/texts
-    $cat << __EOF__ > ./enu/strings
+    cd /opt/toolkit/source/syno-library/package/ui/texts
+    
+    cat << __EOF__ > ./enu/strings
     [app]
     title = "syno-library"
     description = "syno-library"
@@ -124,8 +135,9 @@ Pour l'anglais:
 
 Pour le français:
 
-    $cd /opt/toolkit/source/syno-library/package/ui/texts
-    $cat << __EOF__ > ./fre/strings
+    cd /opt/toolkit/source/syno-library/package/ui/texts
+    
+    cat << __EOF__ > ./fre/strings
     [app]
     title = "syno-library"
     description = "syno-library"
@@ -133,6 +145,8 @@ Pour le français:
 
 Quelques informations supplémentaires sont nécessaires mais elles peuvent être automatiquement déterminées, donc nous sauterons sur l'occasion de ne rien faire :-)
 
+    cd /opt/toolkit/source/syno-library/
+    
     cat << __EOF__ > ./INFO.sh
     #!/bin/bash
     # Copyright (c) 2000-2016 Synology Inc. All rights reserved.
@@ -144,10 +158,10 @@ Quelques informations supplémentaires sont nécessaires mais elles peuvent êtr
     displayname=syno-library
     description=syno-library
 
-    package="${PACKAGE_NAME}"
-    version="${PACKAGE_VERSION}"
-    maintainer="${PACKAGE_MAINTAINER}"
-    arch="$(pkg_get_platform)"
+    package="syno-library"
+    version="0.0.0001"
+    maintainer="Synology community"
+    arch="\$(pkg_get_platform)"
     
     [ "\$(caller)" != "0 NULL" ] && return 0
     pkg_dump_info
@@ -155,14 +169,17 @@ Quelques informations supplémentaires sont nécessaires mais elles peuvent êtr
 
 Et finalement comme à chaque fois, le script doit être exécutable:
 
-    $chmod +x INFO.sh
+    cd /opt/toolkit/source/syno-library/
+    
+    chmod +x INFO.sh
 
 Cette première partie était relativement simple, mais nous n'avons pas encore fini.
 
 En effet, il reste le fichier "install" qui assemble tous les fichiers précédemment créés, et donc peut être le plus important
 
-    $cd /opt/toolkit/source/syno-library/
-    $cat << __EOF__ > ./SynoBuildConf/install
+    cd /opt/toolkit/source/syno-library/
+    
+    cat << __EOF__ > ./SynoBuildConf/install
     #!/bin/bash
     # Copyright (C) 2000-2016 Synology Inc. All rights reserved.
     
@@ -212,7 +229,7 @@ En effet, il reste le fichier "install" qui assemble tous les fichiers précéde
         # Please put the result spk into /image/packages
         # spk name functions: pkg_get_spk_name pkg_get_spk_unified_name pkg_get_spk_family_name
         mkdir -p /image/packages
-        pkg_make_spk \${PKG_DIR} "/image/packages" ${PACKAGE_NAME}-${PACKAGE_VERSION}.spk
+        pkg_make_spk \${PKG_DIR} "/image/packages" syno-library-0.0.0001.spk
     }
     
     main() {
@@ -225,6 +242,8 @@ En effet, il reste le fichier "install" qui assemble tous les fichiers précéde
 
 Parfait, je n'ai perdu personne ?! Bon il ne nous reste plus qu'une chose à faire ... Générer notre package et pour cela une seule et dernière commande suffit:
 
+    cd /opt/toolkit/
+    
     ./pkgscripts-ng/PkgCreate.py -x0 -S -c syno-library
 
 Nous avons la possibilité de signer les packages que nous créons. Dans un premier temps j'ai choisi de ne pas le faire c'est pour ça que j'utilise l'option ***-S***, mais si vous le souhaitez libre à vous de les signer.
