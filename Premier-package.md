@@ -125,6 +125,7 @@ Les fichiers de traduction sont globalement des fichiers de propriétés standar
 
 Pour l'anglais:
 
+    mkdir -p /opt/toolkit/source/syno-library/package/ui/texts/{enu,fre} 
     cd /opt/toolkit/source/syno-library/package/ui/texts
     
     cat << __EOF__ > ./enu/strings
