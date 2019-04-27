@@ -1,6 +1,6 @@
 # Quick start
 
-Si vous voulez juste créer un petit package déployable, alors vous pouvez utiliser le script "create.sh" que j'ai écrit.
+Si vous voulez juste créer un petit package déployable, alors vous pouvez utiliser le script "create.sh" que j'ai écrit et se trouvant dans le projet syno-tools.
 
 Vous vous connectez en tant que root et vous exécutez le script. Que va-t-il se passer ?
 
