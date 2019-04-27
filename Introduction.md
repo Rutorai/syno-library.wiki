@@ -12,7 +12,7 @@ Je suis preneur de tout commentaire utile et constructif.
 Je vais essayer de détailler chaque étape des différentes versions.
 Chaque version présentera un certain nombre d'évoluton par rapport à la précédente.
 
-J'ai créé un script "create.sh" qui permet de créer, à partir d'asbolument rien, un package de base pouvant être déployé ... mais qui ne fait rien bien sûr. Ce script se trouve à la racine du projet.
+J'ai créé un script "create.sh" qui permet de créer, à partir d'asbolument rien, un package de base pouvant être déployé ... mais qui ne fait rien bien sûr. Ce script se trouve dans le projet git syno-library.
 
 J'ai passé un certain nombre de semaines pour comprendre comment créer cette première application (les informations se font tout de même rares), donc j'espère que ce qui suit vous aidera. Tout n'est pas parfait, et je ne prétends pas y arriver, mais je ferai de mon mieux.
 
